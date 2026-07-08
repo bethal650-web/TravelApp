@@ -36,7 +36,7 @@ class _SignupScreenState extends State<SignupScreen> {
       ).showSnackBar(SnackBar(content: Text(e.toString())));
     } finally {
       setState(() {
-        loading = true;
+        loading = false;
       });
     }
   }

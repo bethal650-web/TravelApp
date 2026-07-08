@@ -9,28 +9,26 @@ class FirstScreen extends StatefulWidget {
   @override
   State<FirstScreen> createState() => _FirstScreenState();
 }
+
 FirebaseAuth auth = FirebaseAuth.instance;
 
 class _FirstScreenState extends State<FirstScreen> {
   void logout() async {
-  try {
-    await auth.signOut();
+    try {
+      await auth.signOut();
 
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(
-        builder: (context) => const LoginScreen(),
-      ),
-      (route) => false,
-    );
-  } catch (e) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(e.toString()),
-      ),
-    );
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => const LoginScreen()),
+        (route) => false,
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.toString())));
+    }
   }
-}
+
   int selectedIndex = 0;
   final List<String> categories = [
     "All",
@@ -61,7 +59,6 @@ class _FirstScreenState extends State<FirstScreen> {
       "rating": "4.7",
     },
   ];
-  
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +96,9 @@ class _FirstScreenState extends State<FirstScreen> {
                     ),
                     Spacer(),
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        logout();
+                      },
                       icon: Icon(
                         Icons.logout_outlined,
                         color: const Color.fromARGB(255, 1, 11, 19),

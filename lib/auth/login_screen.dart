@@ -293,18 +293,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 onPressed: () {
                                   if (formKey.currentState!.validate()) {
                                     loginNow();
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text("Login Successful"),
-                                      ),
-                                    );
                                   }
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => FirstScreen(),
-                                    ),
-                                  );
                                 },
 
                                 child: Text(
